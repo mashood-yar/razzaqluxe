@@ -1,0 +1,13 @@
+# Dependencies (dev only — not deployed)
+node_modules/
+
+# Conversion scripts output logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
