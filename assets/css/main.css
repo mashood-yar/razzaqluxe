@@ -773,26 +773,126 @@ button {
   padding: var(--section-pad) 0;
   position: relative;
   overflow: hidden;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.nl-decor {
+/* Radial gold glow behind content */
+#section-newsletter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(232, 134, 10, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle gold horizontal shimmer line */
+#section-newsletter::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(to right, transparent 0%, rgba(232, 134, 10, 0.12) 30%, rgba(232, 134, 10, 0.12) 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Bottle panels ── */
+.nl-bottle {
   position: absolute;
   bottom: 0;
-  width: 120px;
+  width: clamp(200px, 22vw, 380px);
   pointer-events: none;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
 }
-.nl-decor-left  { left: 0; }
-.nl-decor-right { right: 0; transform: scaleX(-1); }
 
-@media (max-width: 480px) { .nl-decor { display: none; } }
+.nl-bottle img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 24px 64px rgba(0,0,0,0.75));
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
+.nl-bottle-left  { left: 0;  transform-origin: bottom left; }
+.nl-bottle-right { right: 0; transform-origin: bottom right; }
+
+#section-newsletter:hover .nl-bottle-left  img { transform: translateY(-10px) rotate(-1.5deg); }
+#section-newsletter:hover .nl-bottle-right img { transform: translateY(-10px) rotate(1.5deg); }
+
+@media (max-width: 480px) { .nl-bottle { display: none; } }
+
+/* ── Gold shimmer particles ── */
+.nl-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nl-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  opacity: 0;
+  animation: nlParticleFloat 6s ease-in-out infinite;
+}
+
+.nl-p1 { width: 3px; height: 3px; top: 20%; left: 15%;  animation-delay: 0s;   animation-duration: 7s; }
+.nl-p2 { width: 2px; height: 2px; top: 60%; left: 28%;  animation-delay: 1.5s; animation-duration: 9s; }
+.nl-p3 { width: 4px; height: 4px; top: 35%; right: 20%; animation-delay: 0.8s; animation-duration: 6s; }
+.nl-p4 { width: 2px; height: 2px; top: 70%; right: 28%; animation-delay: 2.2s; animation-duration: 8s; }
+.nl-p5 { width: 3px; height: 3px; top: 15%; right: 42%; animation-delay: 3.5s; animation-duration: 7s; }
+
+@keyframes nlParticleFloat {
+  0%   { opacity: 0;    transform: translateY(0) scale(1); }
+  30%  { opacity: 0.6; }
+  70%  { opacity: 0.3; }
+  100% { opacity: 0;    transform: translateY(-40px) scale(0.4); }
+}
+
+/* ── Content block ── */
 .nl-content {
   text-align: center;
-  max-width: 560px;
+  max-width: 580px;
+  width: 100%;
   margin: 0 auto;
   position: relative;
-  z-index: 1;
+  z-index: 2;
   padding: 0 var(--gutter);
+}
+
+/* Eyebrow: gold line + label + gold line */
+.nl-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.nl-eyebrow-line {
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(232, 134, 10, 0.55));
+}
+.nl-eyebrow .nl-eyebrow-line:last-child {
+  background: linear-gradient(to left, transparent, rgba(232, 134, 10, 0.55));
+}
+.nl-eyebrow-text {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-orange);
+  white-space: nowrap;
+  font-weight: 500;
 }
 
 .nl-heading-1 {
@@ -808,15 +908,29 @@ button {
   font-weight: 600;
   color: var(--accent-yellow);
   display: block;
-  margin-bottom: 32px;
+  margin-bottom: 18px;
+}
+
+.nl-subtext {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.8;
+  max-width: 400px;
+  margin: 0 auto 32px;
 }
 
 #newsletter-form {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(232, 134, 10, 0.2);
   border-radius: var(--radius-pill);
   padding: 6px 6px 6px 24px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+#newsletter-form:focus-within {
+  border-color: rgba(232, 134, 10, 0.5);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 #email-input {
@@ -830,18 +944,29 @@ button {
   padding: 8px 0;
   min-width: 0;
 }
-#email-input::placeholder { color: rgba(255, 255, 255, 0.4); }
+#email-input::placeholder { color: rgba(255, 255, 255, 0.32); }
 
 #email-submit {
   width: 48px; height: 48px;
   border-radius: 50%;
-  background: var(--accent-yellow);
+  background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-yellow) 100%);
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
   margin-left: 8px;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 0 0 0 rgba(232, 134, 10, 0);
 }
-#email-submit:hover { background: #d4a800; transform: scale(1.06); }
+#email-submit:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 22px rgba(232, 134, 10, 0.45);
+}
+
+.nl-privacy {
+  margin-top: 14px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.22);
+  letter-spacing: 0.04em;
+}
 
 @media (max-width: 639px) {
   #newsletter-form {
@@ -849,11 +974,12 @@ button {
     border-radius: var(--radius-card);
     padding: 16px;
     gap: 12px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.07);
   }
   #email-input  { width: 100%; text-align: center; }
   #email-submit { width: 100%; height: 48px; border-radius: var(--radius-pill); margin-left: 0; }
 }
+
 
 
 /* ================================================

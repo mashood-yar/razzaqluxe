@@ -322,29 +322,54 @@
   <!-- ==========================================================
        SECTION 05 — NEWSLETTER
        Background: --bg-dark
-       Flanking decorative bottles (mirrored with scaleX(-1))
+       Left bottle:  nl-sporty-left.webp
+       Right bottle: nl-sporty-right.webp
        Form: id="newsletter-form" — wired in assets/js/main.js
   =========================================================== -->
   <section id="section-newsletter" aria-labelledby="nl-heading">
 
-    <img
-      class="nl-decor nl-decor-left"
-      src="assets/images/newsletter-decor.webp"
-      alt="" aria-hidden="true"
-      width="120" height="200"
-      loading="lazy"
-    />
-    <img
-      class="nl-decor nl-decor-right"
-      src="assets/images/newsletter-decor.webp"
-      alt="" aria-hidden="true"
-      width="120" height="200"
-      loading="lazy"
-    />
+    <!-- Left perfume bottle -->
+    <div class="nl-bottle nl-bottle-left" aria-hidden="true">
+      <img
+        src="assets/images/nl-sporty-left.webp"
+        alt=""
+        width="420" height="560"
+        loading="lazy"
+      />
+    </div>
+
+    <!-- Right perfume bottle -->
+    <div class="nl-bottle nl-bottle-right" aria-hidden="true">
+      <img
+        src="assets/images/nl-sporty-right.webp"
+        alt=""
+        width="420" height="560"
+        loading="lazy"
+      />
+    </div>
+
+    <!-- Decorative gold shimmer particles -->
+    <div class="nl-particles" aria-hidden="true">
+      <span class="nl-particle nl-p1"></span>
+      <span class="nl-particle nl-p2"></span>
+      <span class="nl-particle nl-p3"></span>
+      <span class="nl-particle nl-p4"></span>
+      <span class="nl-particle nl-p5"></span>
+    </div>
 
     <div class="nl-content fade-up">
+
+      <div class="nl-eyebrow">
+        <span class="nl-eyebrow-line"></span>
+        <span class="nl-eyebrow-text">Exclusive Members Only</span>
+        <span class="nl-eyebrow-line"></span>
+      </div>
+
       <span class="nl-heading-1" id="nl-heading">Subscribe Newsletter &amp;</span>
       <span class="nl-heading-2">Get Latest News</span>
+
+      <p class="nl-subtext">Join our inner circle. Be first to receive new launches,
+        seasonal offers and curated fragrance stories.</p>
 
       <form id="newsletter-form" novalidate aria-label="Newsletter subscription">
         <label for="email-input" class="sr-only">Your email address</label>
@@ -363,6 +388,8 @@
           </svg>
         </button>
       </form>
+
+      <p class="nl-privacy">No spam, ever. Unsubscribe anytime.</p>
     </div>
 
   </section>
