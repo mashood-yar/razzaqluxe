@@ -21,8 +21,9 @@
        STYLESHEET
   ============================================================ -->
   <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/shop.css" />
 </head>
-<body>
+<body data-page="home">
 
 <!-- ============================================================
      NAV
@@ -58,6 +59,7 @@
           <line x1="3" y1="6" x2="21" y2="6"/>
           <path d="M16 10a4 4 0 0 1-8 0"/>
         </svg>
+        <span data-cart-count>0</span>
       </button>
     </div>
 
@@ -227,16 +229,20 @@
 
     <div class="products-track" role="list" aria-label="Fragrance products">
 
-      <article class="product-card fade-up delay-1" role="listitem">
+      <article class="product-card fade-up delay-1" role="listitem" data-product-id="blue" tabindex="0">
         <img
           src="assets/images/product-blue.webp"
           alt="Razzaq Luxe Blue — cool aquatic Eau de Parfum"
           width="600" height="360"
           loading="lazy"
         />
+        <div class="product-card-caption">
+          <p>Razzaq Luxe Blue — $49.99</p>
+          <button class="add-cart-btn btn-primary" data-add-product="blue" type="button">Add to Cart</button>
+        </div>
       </article>
 
-      <article class="product-card featured fade-up delay-2" role="listitem">
+      <article class="product-card featured fade-up delay-2" role="listitem" data-product-id="amber" tabindex="0">
         <img
           src="assets/images/product-amber.webp"
           alt="Razzaq Luxe Amber — warm oriental Eau de Parfum"
@@ -244,18 +250,22 @@
           loading="lazy"
         />
         <div class="product-card-caption">
-          <p>Sometimes boxes can be damaged in transit — we pass the savings to you.</p>
-          <div class="buy-now-tag">BUY NOW <span class="arrow">→</span></div>
+          <p>Razzaq Luxe Amber — $59.99</p>
+          <button class="add-cart-btn btn-primary" data-add-product="amber" type="button">Add to Cart</button>
         </div>
       </article>
 
-      <article class="product-card fade-up delay-3" role="listitem">
+      <article class="product-card fade-up delay-3" role="listitem" data-product-id="desert" tabindex="0">
         <img
           src="assets/images/product-desert.webp"
           alt="Razzaq Luxe Desert — earthy oudh Eau de Parfum"
           width="600" height="360"
           loading="lazy"
         />
+        <div class="product-card-caption">
+          <p>Razzaq Luxe Desert — $54.99</p>
+          <button class="add-cart-btn btn-primary" data-add-product="desert" type="button">Add to Cart</button>
+        </div>
       </article>
 
     </div>
@@ -479,7 +489,10 @@
 <!-- ============================================================
      SCRIPTS — deferred, non-blocking
 ============================================================ -->
+<div id="shop-toast" class="shop-toast" role="status" aria-live="polite"></div>
+<script src="assets/js/store.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/shop.js" defer></script>
 
 </body>
 </html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Welcome to Razzaq Luxe. Explore timeless luxury, premium craftsmanship, and a refined fragrance experience." />
+  <title>Razzaq Luxe | Welcome Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="assets/css/shop.css" />
+  <link rel="stylesheet" href="assets/css/welcome.css" />
+</head>
+<body class="shop-page welcome-page" data-page="welcome">
+  <div class="welcome-bg-particles" id="particle-layer" aria-hidden="true"></div>
+
+  <header class="welcome-header" id="welcome-header">
+    <nav class="welcome-nav" aria-label="Primary navigation">
+      <a class="welcome-logo" href="index.html">Razzaq Luxe</a>
+
+      <button
+        class="welcome-nav-toggle"
+        id="welcome-nav-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="welcome-nav-links"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="welcome-nav-links" id="welcome-nav-links">
+        <a href="index.html#section-products">Collection</a>
+        <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="logout.html">Logout</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="welcome-main">
+    <section class="welcome-hero fade-up">
+      <div class="welcome-hero-copy">
+        <p class="welcome-kicker">Welcome, <span data-user-name>Guest</span></p>
+        <h1 class="welcome-title">Razzaq Luxe</h1>
+        <p class="welcome-tagline">Curating timeless elegance for the discerning few.</p>
+        <p class="welcome-typed-wrap">
+          <span id="welcome-typed-text"></span><span class="welcome-cursor" aria-hidden="true">|</span>
+        </p>
+        <div class="welcome-actions">
+          <a class="welcome-btn welcome-btn-primary pulse-on-load" href="index.html#section-products">
+            Explore Collection
+          </a>
+          <a class="welcome-btn welcome-btn-secondary" href="cart.html">Open Cart</a>
+        </div>
+      </div>
+
+      <div class="welcome-hero-art fade-up" aria-hidden="true">
+        <svg viewBox="0 0 380 380" role="img" class="lux-svg">
+          <defs>
+            <linearGradient id="lux-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7d17d" />
+              <stop offset="100%" stop-color="#b97a1f" />
+            </linearGradient>
+          </defs>
+          <circle cx="190" cy="190" r="140" fill="none" stroke="url(#lux-gold)" stroke-width="12" />
+          <circle cx="190" cy="190" r="96" fill="none" stroke="url(#lux-gold)" stroke-width="8" opacity="0.78" />
+          <rect x="154" y="154" width="72" height="72" rx="16" fill="none" stroke="url(#lux-gold)" stroke-width="6" />
+          <circle cx="190" cy="190" r="22" fill="#f8e4ba" />
+        </svg>
+        <img
+          class="hero-lazy-image"
+          data-src="assets/images/about-bottle-circle.webp"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+          alt="Luxury bottle visual"
+          loading="lazy"
+          width="360"
+          height="360"
+        />
+      </div>
+    </section>
+
+    <section class="welcome-section fade-up" aria-labelledby="features-title">
+      <h2 id="features-title">A Signature Luxury Experience</h2>
+      <div class="welcome-feature-grid">
+        <article class="welcome-feature-card feature-card">
+          <p class="icon"><i class="fa-solid fa-gem"></i></p>
+          <h3>Premium Materials</h3>
+          <p>Each composition is blended with carefully selected, high-grade fragrance notes.</p>
+        </article>
+        <article class="welcome-feature-card feature-card">
+          <p class="icon"><i class="fa-solid fa-handshake-angle"></i></p>
+          <h3>Bespoke Service</h3>
+          <p>From discovery to checkout, every interaction is refined for premium comfort.</p>
+        </article>
+        <article class="welcome-feature-card feature-card">
+          <p class="icon"><i class="fa-solid fa-earth-americas"></i></p>
+          <h3>Global Recognition</h3>
+          <p>Trusted by fragrance lovers seeking distinction, depth, and timeless appeal.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="welcome-section fade-up" aria-labelledby="testimonials-title">
+      <h2 id="testimonials-title">What Our Clients Say</h2>
+      <div class="welcome-testimonial" id="testimonial-box">
+        <p class="quote" id="testimonial-quote"></p>
+        <p class="meta" id="testimonial-meta"></p>
+        <div class="carousel-controls">
+          <button type="button" id="testimonial-prev" aria-label="Previous testimonial">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="testimonial-next" aria-label="Next testimonial">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="welcome-cta fade-up">
+      <h2>Begin Your Journey</h2>
+      <p>Step into a world where craftsmanship and modern luxury meet.</p>
+      <a class="welcome-btn welcome-btn-primary" href="checkout.html">Continue to Checkout</a>
+    </section>
+  </main>
+
+  <footer class="welcome-footer fade-up">
+    <div class="welcome-footer-links">
+      <a href="index.html#section-about">About</a>
+      <a href="index.html#section-products">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Account</a>
+    </div>
+    <p>© 2026 Razzaq Luxe. All rights reserved.</p>
+    <button class="back-top-btn" id="back-top-btn" type="button" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+  </footer>
+
+  <div id="shop-toast" class="shop-toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/welcome.js" defer></script>
+  <script src="assets/js/store.js" defer></script>
+  <script src="assets/js/shop.js" defer></script>
+</body>
+</html>
